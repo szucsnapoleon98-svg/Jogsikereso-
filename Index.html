@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JogsiKereső – országos autósiskola-kereső</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#e6eaf0;--blue:#2457d6;--pale:#f4f7fc;--green:#147d54}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:#f7f9fc}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1160px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:21px;font-weight:850;letter-spacing:-.7px}.logo span{color:var(--blue)}nav{display:flex;gap:17px;flex-wrap:wrap}a{color:var(--blue);font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:1160px;margin:auto;padding:28px 22px 60px}
+.hero{background:linear-gradient(125deg,#142c58,#2457d6);color:#fff;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.08;margin:0 0 12px;letter-spacing:-1.3px}.hero p{color:#e1e9ff;line-height:1.55;margin:0;max-width:650px}
+.heroBox{background:#ffffff17;border:1px solid #ffffff40;border-radius:16px;padding:18px}.heroBox strong{font-size:27px;display:block}.heroBox span{font-size:13px;color:#e1e9ff}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{background:#ffffff18;border:1px solid #ffffff30;border-radius:10px;padding:9px 12px;font-size:12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:22px;box-shadow:0 8px 24px #17203308}
+.panel h2{font-size:18px;margin:0 0 15px}.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:#475467;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #d5dbe5;border-radius:10px;padding:12px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #b7caff;border-color:var(--blue)}
+.resultsHead{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px;gap:12px}.resultsHead h2{margin:0;font-size:21px}.count{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.school-website{margin:10px 0 2px;font-size:13px}.school-website a{display:inline-block;padding:7px 10px;border:1px solid #cbd8f5;border-radius:8px;background:#f4f7ff;font-weight:750}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 16px #17203306}
+.cardTop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.card h3{margin:0 0 5px;font-size:18px}.location{color:var(--muted);font-size:13px}
+.tag{display:inline-block;background:#edf3ff;color:#214db5;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:750;white-space:nowrap}.source-tag{display:inline-block;background:#f0f7f3;color:#176044;border:1px solid #d6ebdf;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:700;margin:3px 4px 0 0}
+.price{font-size:20px;font-weight:850;margin:15px 0 2px;letter-spacing:-.4px}.priceNote{font-size:12px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.pill{font-size:12px;border:1px solid var(--line);padding:6px 9px;border-radius:8px;color:#475467}
+.details{border-top:1px solid var(--line);padding-top:11px;margin-top:11px;font-size:13px;line-height:1.55;color:#475467}.more-btn{margin-top:12px;background:#edf3ff;color:#214db5;border:1px solid #d6e2ff;padding:9px 13px;border-radius:9px;font-size:13px}.detail-panel{display:none;margin-top:13px;padding:14px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px}.detail-panel.open{display:block}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px}.detail-box b{display:block;font-size:12px;color:#475467;margin-bottom:5px}.detail-box strong{font-size:18px}.detail-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;background:#fff}.detail-table th,.detail-table td{border:1px solid var(--line);padding:7px;text-align:left}.detail-table th{background:#eef2f8}.detail-muted{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}@media(max-width:500px){.detail-grid{grid-template-columns:1fr}.detail-table{font-size:11px}.detail-table th,.detail-table td{padding:5px}}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed #cbd3df;border-radius:15px;padding:28px;text-align:center;color:var(--muted)}
+.notice{background:#fff8e8;border:1px solid #f1dfb5;border-radius:14px;padding:15px 17px;margin-top:20px;font-size:13px;line-height:1.55;color:#70521c}
+.loading{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:15px;padding:28px;text-align:center;color:var(--muted)}
+button{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:12px;text-align:center;background:#fff}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:25px}.fields{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.resultsHead{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.fields{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}main{padding:18px 14px 40px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">Jogsi<span>Kereső</span></div><nav><a href="#kereso">Autósiskolák keresése</a><a href="#iskolaknak">Autósiskoláknak</a></nav></div></header>
+<main>
+<section class="hero">
+ <div><h1>Találd meg a hozzád illő autósiskolát.</h1><p>Keress magyarországi autósiskolákat név, település vagy jogosítvány-kategória szerint. Hasonlítsd össze a nyilvános vizsgaadatokat és az elérhető árakat.</p>
+ <div class="stats"><div class="stat"><b id="schoolTotal">Adatok betöltése…</b><br>autósiskola</div><div class="stat"><b>KAV-adatok</b><br>vizsgaeredmények</div><div class="stat"><b>Országos</b><br>településkereső</div></div></div>
+ <div class="heroBox"><strong>Országos kereső</strong><span>Iskolák · kategóriák · árak · vizsgaadatok</span></div>
+</section>
+<section class="panel" id="kereso">
+ <h2>Autósiskola keresése</h2>
+ <div class="fields">
+  <div><label for="q">Iskola neve, város vagy irányítószám</label><input id="q" placeholder="Pl. Szeged, Makó, 6720 vagy autósiskola"></div>
+  <div><label for="city">Település</label><select id="city"><option value="">Minden település</option></select></div>
+  <div><label for="cat">Jogosítvány-kategória</label><select id="cat"><option value="">Minden kategória</option><option>AM</option><option>A1</option><option>A2</option><option>A</option><option>B</option><option>BE</option><option>C1</option><option>C1E</option><option>C</option><option>CE</option><option>D1</option><option>D1E</option><option>D</option><option>DE</option><option>K</option><option>T</option></select></div>
+ </div>
+ <p class="small" style="margin-bottom:0">Több nyilvános forrásból összefésült lista. A külső címtárból származó árak külön jelölést kapnak, és jelentkezés előtt mindig ellenőrizendők.</p>
+</section>
+<div class="resultsHead"><h2>Autósiskolák</h2><span class="count" id="count">Adatok betöltése…</span></div>
+<section class="cards" id="cards"><div class="loading">Az országos adatbázis betöltése…</div></section>
+<div class="notice"><b>Adatkezelési megjegyzés:</b> Az árak csak akkor jelennek meg, ha ellenőrizhető, nyilvános árlista áll rendelkezésre. Ha nincs közzétett ár, a mező „Nincs közzétett ár” marad. A kategóriák és vizsgaeredmények a megjelölt adatforrás szerint jelennek meg; hiányzó adatot nem következtetünk ki. A nyilvános vizsgaeredmény nem tanulói vélemény.</div>
+<section class="panel" id="iskolaknak">
+ <h2>Autósiskoláknak – adatlap igénylése</h2>
+ <p class="small">Az iskola képviselője kérheti az adatlap javítását vagy kiegészítését. A beküldött adatokat ellenőrizni kell, mielőtt nyilvánosan megjelennek.</p>
+ <div class="fields">
+  <div><label for="claimId">Képzőszervi azonosító</label><input id="claimId" placeholder="Azonosító a nyilvántartásból"></div>
+  <div><label for="claimName">Autósiskola neve</label><input id="claimName" placeholder="Autósiskola neve"></div>
+  <div><label for="claimEmail">Kapcsolati e-mail</label><input id="claimEmail" type="email" placeholder="iskola@pelda.hu"></div>
+ </div>
+ <div style="margin-top:12px"><label for="claimText">Milyen adatot szeretnétek javítani vagy hozzáadni?</label><textarea id="claimText" rows="3" placeholder="Weboldal, telefonszám, árlista, kategóriák, bemutatkozás…"></textarea></div>
+ <p class="small">A jelenlegi statikus bemutató nem küld adatot szerverre. A tényleges igényléshez hitelesített beküldő űrlap és adatbázis szükséges.</p>
+</section>
+<section class="panel"><h2>Felhasznált adatforrások</h2><p class="small">A lista elsődleges alapja a JogsiMérleg által közzétett, KAV-adatokra épülő országos adatbázis. Ezt kiegészítjük az E-Educatio speciális feltételeket vállaló iskoláinak listájával, az Autósiskola-info nyilvános címtárával és az AVOSZ taglistájával. Az iskolák saját weboldalán közzétett információkat is külön forrásként kell ellenőrizni; a címtárak adatai nem minden esetben frissek.</p><p class="small"><a href="https://jogsimerleg.hu/api/" target="_blank" rel="noopener">JogsiMérleg nyílt API</a> · <a href="https://autosiskola-info.hu/autosiskola_kereso.php" target="_blank" rel="noopener">Autósiskola-info címtár</a> · <a href="https://www.avosz.hu/szervezet" target="_blank" rel="noopener">AVOSZ taglista</a> · <a href="https://e-educatio.hu/kozepiskola/specialisfeltetelek/" target="_blank" rel="noopener">E-Educatio lista</a> · <a href="https://vizsgakozpont.hu/kozut/kozuti-kozlekedesi-szakemberek-kepzese-es-vizsgaztatasa" target="_blank" rel="noopener">KAV / hatósági nyilvántartás</a></p></section><p class="small" id="sourceLine">Adatforrás betöltése…</p>
+</main>
+<footer>JogsiKereső – országos autósiskola-kereső koncepció. Az adatokat és árakat jelentkezés előtt mindig ellenőrizd az autósiskolánál.</footer>
+<script>
+const API="https://jogsimerleg.hu/api/v1/schools.json";
+// Kiegészítő címtáradatok: Autósiskola-info, B kategóriás tandíjként közölve.
+// Ezek nem hivatalos, nem feltétlenül naprakész árak; a forrás oldala minden rekordnál megjelenik.
+const DIRECTORY_ROWS = [
+["1. Fügedi Autósiskola",84000],["1. számú ATI Autósiskola",103000],["18. MK Autósiskola",96000],["24. számú Gépjárművezető-képző Munkaközösség",null],["27-es számú Gépjárművezető-képző Autós-motoros iskola",90900],["31-es jogosítvány",80000],["Alapi Autósiskola",72000],["A-lóerő Autósiskola",55000],["AMT 96 Bt Autósiskola",80000],["Antal Autós Iskola",48000],["ArTúra Autósiskola",61500],["Atilos Autósiskola",55500],["Autó-Pest Autósiskola",null],["Autó-Plusz Autós Iskola",88000],["Azautósiskola - Toma és TSA Kft.",null],["Bajcsy Autós-Motoros Iskola",79000],["Becsei Autós-Motoros Iskola",65000],["Budai Ring autós-, motorosiskola",89000],["Budapest Autósiskola",104000],["Budavári Autósiskola",68000],["Csaba-Duo Autósiskola",69000],["Csepel Autósikola",92000],["Csigavér Autós-Motoros Iskola",76000],["D és Társa",109000],["Dekmár autós-, motorosiskola",94000],["Delfin Autós-Motoros Iskola",69000],["Dodgem Autósiskola",57000],["Exoweb Autósiskola",82000],["Expressjogsi",86000],["Guruló-Nebuló Autósiskola",null],
+["Gyöngyösi Autós és Motoros Iskola",null],["Hidegkúti Autósiskola",82000],["Holló Autósiskola",86000],["Jogsicentrum",72000],["Jogsi-Labor autós-motoros iskola",70000],["Kajtár Autósiskola",78000],["Kállay Autósiskola",78000],["Károlyi Autós- Motorosiskola",94000],["Katalizátor Autósiskola",59900],["Keleti Autósiskola",78500],["Korsós Autós Motoros Iskola",80000],["Koselák Autósiskola",82000],["Kovi Suli",87000],["Körút Autósiskola",110000],["KPM auto 2000 Kft.",89000],["Krizsma Autósiskola",82000],["Lopakodó Autósiskola",86000],["Maczi-Suli Autós-Motoros Iskola",80000],["Magyar Motorkerékpár Szakközépiskola és szakiskola",79500],["Mazsola jogsi",85000],["Molnár Autós és Motoros Iskola",88000],["Motorsuli",70000],["NK&K Autósiskola",80000],["No1 Autósiskola",51000],["Non Stop Autósiskola",81000],["Nyugi Autós-, Motoros Iskola",93000],["Padlógáz Autós-Motoros Iskola",58000],["Papp Autósiskola",66000],["Pati",77950],["Pest-Buda Autósiskola",null],
+["R - Keresztúr Bt. Autós-Motoros Iskola",31000],["Road Autósiskola",59000],["Rutin '93 Bt Autósiskola",110300],["S.O.S. Autós-Motoros Iskola",92000],["Sarkadi Autósiskola",null],["Sipi Autós-Motoros Iskola",115000],["Standard-ATI",79000],["Start-Stop Autósiskola",70500],["STEFI Magán Autósiskola",80000],["Stop Autósiskola",75000],["Sztráda Autósiskola",100000],["T.I.M. Autósiskola",115000],["Táltos Autós-Motoros Iskola",60000],["Tango Autósiskola",15000],["Tanulóvezető",110000],["Tigris T Autós és Motoros Iskola",72000],["Tóth Autósiskola",81000],["Tóth Zoltán Autósiskola",80000],["Tóthné Ági Autósiskola",72000],["Újpest Autósiskola",77000],["Zebra Autós-motorosiskola",72000]
+];
+const AVOSZ_NAMES = ["CAR OKTAT Kft","START Oktatási Kft.","Kamionsuli Kft","Webjogsi KMR Zrt.","FÜREDI Kft.","Driver-Hood Kft","ATI-Császárné Kft.","Hajdúring","GYORSJOGSI Kft.","Jávorszki Autósiskola","Kalmár Autósiskola Kft.","KunsTár AuTósiskola Kft.","MEISZTERICS AUTÓSISKOLA Kft.","18-as Autósiskola","Jövő Autósiskola Kft.","FOKI-SULI Kft.","Pásztor Tibor Autósiskola","TIR-SULI AUTÓSISKOLA Kft.","Kiskun Autósiskola","Technika Autósiskola","K.O. Autós-Motoros Iskola","Safety Car BOZZAI Kft.","Csillag Kft.","S.O.S Autósiskola Kft.","Hepp Autósiskola","Balogh Oktató Kft.","Sofőr Bt.","Kobela Autósiskola Kft.","Kotra Kft.","Kránicz Autósiskola Kft.","LELE AUTÓ KFT","Partner T Hajdú Autósiskola","EDUCAR Oktató Centrum Oktató Bt.","Maczi Suli","Autobox Hungary Kft.","Márki Jogsi Felnőttképzési Kft.","Szfinx Kft.","PATI AUTÓSISKOLA","Halasi ATI Kft.","27.sz. Autósiskola Kft.","Sziget Autósiskola","Sarkadi Péter Autósiskola Bt.","Lensit Bt.","Sofőrsuli Team Kft.","Charlie Autósiskola","Safety-Hungary Motoros Iskola","Szücsi Suli Kft.","Süveges Kft.","Minimum Tanítása Maximálisan Kft.","Tamás Autósiskola Kft.","Start Jogsi Bt.","Vancsura Autósiskola Kft."];
+const EEDU_ROWS = [
+["7 Domb Autósiskola","5046","https://www.7dombautosiskola.hu","info@7dombautosiskola.hu","+36309701474","7300 Komló, Városház tér 4.",[]],
+["Áchim Autósiskola","8727","https://achim-autosiskola.hu","info@achim-autosiskola.hu","+36304758325","5600 Békéscsaba, Jókai utca 67.",[]],
+["Ákos Autósiskola","5099","https://akosautosiskola.hu","adamakos.autosiskola@gmail.com","+36302344819","3100 Salgótarján, Március 15 út 8.",["Balassagyarmat","Salgótarján"]],
+["Angeli autósiskola","4223","https://www.angeliautosiskola.hu","angeliautosiskola@gmail.com","+36705176445","2030 Érd, Diósdi út 63",["Biatorbágy","Budapest XXII. kerület","Diósd","Érd","Pusztazámor","Sóskút","Tárnok","Törökbálint"]],
+["AszuCar Autósiskola","8911","https://www.aszucar.hu","info@aszucar.hu","+36301572857","6000 Kecskemét, Kőhíd utca 12.",[]],
+["ATI-Császárné Autósiskola","9943","https://aticsaszarneautosiskola.hu","aticsaszarne@aticsaszarne.hu","+36204782799","6722 Szeged, Moszkvai krt. 11.",["Pécs","Szeged"]],
+["Autobox","7105","https://www.autoboxautosiskola.hu","autoboxsuli@gmail.com","+36703809225","3980 Sátoraljaújhely, Pacsirta utca 12",[]],
+["AuTÓTh Autós-Motoros iskola","3351","https://www.autoth.hu","autoth@autoth.hu","+36309563333","2400 Dunaújváros, Vasmű út 39. 2/208.",[]],
+["B-terv Autósiskola","9576","https://www.btervjogsi.hu","info@btervjogsi.hu","+36304070207","1114 Budapest, Villányi út 8.",[]],
+["BD Autósiskola","8512","https://bdautosiskola.hu","info@bdautosiskola.hu","+36202176573","7623 Pécs, Kálvin utca 6.",["Komló","Mohács"]],
+["Bernhardt Autósiskola","4179","https://bernhardtautosiskola.hu","bernhardtautosiskola@gmail.com","+36303006646","7100 Szekszárd, Tinódi utca 11.",["Bonyhád"]],
+["Carschool Autósiskola","3304","https://carschooljogsi.hu","iroda@carschooljogsi.hu","+36204440698","6722 Szeged, Gogol utca 6.",[]],
+["Civis Autósiskola Bt","3479","https://civisautosiskola.hu","civisautosiskola04@gmail.com","+36303381834","4024 Debrecen, Batthyány utca 10.",["Debrecen"]],
+["Csillag Autós és Motoros Iskola Szeged","3307","https://csillagautosiskola.hu","iroda@csillagautosiskola.hu","+36203309000","6722 Szeged, Gutenberg utca 29.",["Hódmezővásárhely","Makó","Szeged"]],
+["Foki","9902","https://www.fokisuli.hu","pumb.nandor@gmail.com","+36309361129","8600 Siófok, Széchenyi utca 19.",[]],
+["Friedmann Robi Autós Iskola","7919","https://www.friedmannrobi.hu","friedmannrobi@gmail.com","+36202653350","2500 Esztergom, Szent Tamás út 1",[]],
+["From Home Autós-Motoros Iskola","4302","https://fromhome.hu","fromehomesopron@gmail.com","+36704309228","9400 Sopron, Kőszegi út 6.",["Fertőszentmiklós","Kapuvár"]],
+["FullControl Motoros és Autósiskola","4181","https://www.fullcontrolautosiskola.hu","info@fullcontrolautosiskola.hu","+36300829848","9023 Győr, Herman Ottó u. 14.",["Győr"]],
+["Füredi Autósiskola","3107","https://furedi.eu","info@furedi.eu","+36203494382","6000 Kecskemét, Izsáki út 2/a",[]],
+["HALADOK","4330","https://haladok.hu","robagbt@gmail.com","+36309509764","1141 Budapest, Szugló utca 125d D épület B lépcsőház 4/66",[]],
+["Hambalkó Autósiskola Kft","3358","https://www.hambalkoautosiskola.hu","info@hambalkoautosiskola.hu","+36305375691","2400 Dunaújváros, Piac tér II. Szolgáltatóház 1. em.",[]],
+["INDEX Kft.","3691","https://www.indexautosiskola.hu","indexsuli@gmail.com","+36207717111","5000 Szolnok, Százados út 1.",["Tiszaföldvár"]],
+["Intek Autósiskola","8954","https://www.gyorsjogositvany.hu","hviskola@gmail.com","+36305150055","1091 Budapest, Üllői út 107.",["Vecsés"]],
+["jogsizz.hu autósiskola","5040","https://jogsizz.hu","jogsizzszolnok@gmail.com","+36204858384","5000 Szolnok, Szolnok ispán krt. 9.",[]],
+["Kelet jogsi","3915","https://keletjogsi.hu","keletsprint@gmail.com","+3642459148","4400 Nyíregyháza, Szabadság tér 12.",["Nyíregyháza","Rakamaz","Tiszalök","Tiszavasvári","Tokaj"]],
+["Kobela Jogsi Autósiskola","3053","https://kobelajogsi.hu","autosiskola.kobela@gmail.com","+36703661437","6000 Kecskemét, Hornyik János krt. 1.",[]],
+["Koni Autósiskola","3999","https://koniautosiskola.hu","koncz.autosuli@gmail.com","+36303128875","8100 Várpalota, Bazársor 6.",["Berhida"]],
+["Koroknai Autósiskola","3436","https://koroknaiautosiskola.hu","balmaz@koroknaiautosiskola.hu","+36703971000","4024 Debrecen, Szent Anna utca 55.",["Balmazújváros","Hajdúböszörmény","Hajdúnánás"]],
+["KunsTár AuTósiskola","3925","https://kunstarautosiskola.hu","kuti0729@gmail.com","+3668680308","5900 Orosháza, Kossuth Lajos utca 32.",[]],
+["LENSIT AUTÓSISKOLA","9667","https://lensit.hu","info@lensit.hu","+36203424353","4400 Nyíregyháza, Búza tér 3.",[]],
+["Mazsola-Jogsitanoda Autósiskola","8382","https://www.mazsolajogsi.hu","info@mazsolajogsi.hu","+36302773999","2040 Budaörs, Szabadság út 13.",["Budapest II. kerület","Budapest XI. kerület"]],
+["Menta Autósiskola","4415","https://mentasuli.hu","mentasuli@gmail.com","+36302062123","4029 Debrecen, Monty Ezredes utca 5.",[]],
+["Mobil Training Autósiskola","7904","https://www.mobiltraining.hu","mobiltraining7904@gmail.com","+36706314263","9200 Mosonmagyaróvár, Magyar utca 13.",["Mosonmagyaróvár"]],
+["mTm Oktatás-Autósiskola","3854","https://www.mtmautosiskola.hu","mtmoktatas@gmail.com","+3692598232","8900 Zalaegerszeg, Dísz tér 7.",[]],
+["Multijogsi Autósiskola","7512","https://multijogsi.hu","multijogsi@gmail.com","+36303419569","2051 Biatorbágy, Fő utca 1.",["Biatorbágy","Budapest XI. kerület"]],
+["Netcar Autósiskola Zrt.","4877","https://netcarjosgi.hu","netcar@netcariskola.hu","+3696418959","9028 Győr, Jereváni utca 42.",["Csorna","Győr","Kapuvár","Mosonmagyaróvár","Sopron","Tatabánya"]],
+["No Stress Drive Autósiskola","5085","https://www.nostressdrive.hu","info@nostressdrive.hu","+36305605145","9400 Sopron, Árpád utca 12.",["Győr","Csorna","Kapuvár"]],
+["OK-TA Autósiskola","4434","https://oktakozpont.hu","okta.kozpont@gmail.com","+36705702978","4400 Nyíregyháza, Széchenyi utca 27.",["Kisvárda","Nagykálló","Nyírbátor","Nyíregyháza","Tiszavasvári","Vásárosnamény"]],
+["OPÁL Autósiskola","5097","https://www.opal-autosiskola.hu","opal@opal-autosiskola.hu","+36209312582","6200 Kiskőrös, Martini üzletsor utca 1/8.",["Akasztó","Csengőd","Harta","Izsák","Kalocsa","Kecel","Kiskőrös","Solt","Soltvadkert","Szabadszállás"]],
+["Posta Róbert Autósiskola","3030","https://www.postarobi.hu","ugyfelszolgalat@postarobi.hu","+3672281140","7300 Komló, Berek utca 17.",["Komló"]],
+["RITMO Kft","3770","https://ritmo.hu","info@ritmo.hu","+3694511492","9700 Szombathely, Puskás Tivadar utca 7.",["Celldömölk","Körmend","Pápa","Sárvár","Székesfehérvár","Szombathely","Zalaegerszeg"]],
+["SIOMOTO Autósiskola","6461","https://siomotoautosiskola.hu","siomoto@outlook.com","+36302386461","8600 Siófok, Szeder utca 14.",["Siófok"]],
+["Smartjogsi","6922","https://www.smartjogsi.com","smartjogsi@gmail.com","+36302753901","2220 Vecsés, Schweidel József utca 7.",["Budapest X. kerület","Budapest XVII. kerület","Budapest XVIII. kerület","Budapest XX. kerület"]],
+["SofőrSuli 2008 Autósiskola","5583","https://soforsuli.hu","soforsuli@gmail.com","+36302053164","5600 Békéscsaba, Andrássy út 79-81.",["Békés","Dévaványa","Gyomaendrőd","Gyula","Kétegyháza","Medgyesegyháza","Mezőberény","Szarvas","Szeghalom","Vésztő"]],
+["SOSISULI","5012","https://sosisuli.hu","sosisulibaja@gmail.com","+36704087140","6500 Baja, Csermák Mihály tér 6.",["Baja"]],
+["Sprint Autósiskola","3650","https://sprintjogsi.eu","info@sprintjogsi.hu","+36202521066","4400 Nyíregyháza, Szabadság tér 12/B.",["Nyíregyháza","Rakamaz","Tiszalök","Tiszavasvári","Tokaj"]],
+["START Autósiskola","3863","https://startoktatas.eu","petereszter@startoktatas.eu","+36302883746","8800 Nagykanizsa, Arany János utca 8.",["Nagykanizsa","Zalaegerszeg"]],
+["Start Jogsi Bt","0616","https://startjogsiati.hu","startjogsi1@gmail.com","+36705176445","2030 Érd, Diósdi út 63.",["Budapest XXII. kerület","Diósd","Érd","Tárnok","Törökbálint"]],
+["Szervó Autósiskola","3697","https://szervobt.com","szervobt@gmail.com","+3659312316","5300 Karcag, Kálvin utca",["Berekfürdő","Kisújszállás","Tiszafüred","Túrkeve"]],
+["Sziget Képző Központ","4003","https://www.szigetautosiskola.hu","szigetautosiskola@gmail.com","+36308262676","7621 Pécs, Rákóczi út 24-26.",["Szigetvár"]],
+["Talent Autósiskola","4023","https://talentautosiskola.hu","talentautosiskola2021@gmail.com","+36203654969","4030 Debrecen, Vágóhíd utca 4/b.",["Debrecen","Nyírlugos"]],
+["Tárnai Autósiskola","7702","https://tarnaiautosiskola.hu","tarnaibalazs77@gmail.com","+36304465093","8200 Veszprém, Kossuth utca 21.",[]],
+["TIR - SULI Autósiskola Kft","8864","https://tirsuli.hu","tirsuli@gmail.com","+36203647597","7100 Szekszárd, Mátyás király utca 46.",[]],
+["Tóbiás Autósiskola","3908","https://www.tobiasautosiskola.hu","info@tobiasautosiskola.hu","+36305676767","3400 Mezőkövesd, Madách utca 1/3.",[]],
+["TOPIDO Kft.","3783","https://topido.hu","info@topido.hu","+36203649915","9700 Szombathely, Welther Károly utca 17.",[]],
+["TRS Autósiskola","4988","https://tabirs.hu","info@tabirs.hu","+36703020324","9400 Sopron, Táncsics Mihály utca 10.",[]],
+["Új-VAN+Autósiskola","3044","https://www.ujvanplusz.hu","ujvanplusz@ujvanplusz.hu","+36203226225","7624 Pécs, Alkotmány utca 3.",[]],
+["Vancsura Autósiskola","9109","https://vmautosiskola.hu","vancsuraautosiskola01@gmail.com","+36303745136","6400 Kiskunhalas, Thúry József utca 6.",[]],
+["VibeDrive Autósiskola","5105","https://www.vibedrive.hu","info@vibedrive.hu","+36204001199","2030 Érd, Sóskúti út 24.",[]],
+["Webjogsi KMR Autósiskola","9343","https://kmr.webjogsi.hu","kmr@webjogsi.hu","+3614534453","1117 Budapest XI. kerület, Karinthy Frigyes út 9.",["Salgótarján","Szekszárd"]]
+];
+let schools=[];
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("hu-HU").format(n)+" Ft";
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function normName(v){return String(v||"").toLocaleLowerCase("hu").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");}
+function mergeSupplementalSources(){
+ const byName=new Map(schools.map(s=>[normName(s.name),s]));
+ for(const [name,price] of DIRECTORY_ROWS){
+  const key=normName(name); let s=byName.get(key);
+  if(!s){s={id:"dir-"+key,name,city:"Budapest",address:"",categories:["B"],supplementalOnly:true};schools.push(s);byName.set(key,s);}
+  s.directorySource=true; if(price!=null)s.directoryPrice=price;
+ }
+ for(const name of AVOSZ_NAMES){
+  const key=normName(name); let s=byName.get(key);
+  if(!s){s={id:"avosz-"+key,name,city:"",address:"",categories:[],supplementalOnly:true};schools.push(s);byName.set(key,s);}
+  s["avoszMember"]=true;
+ }
+ const byId=new Map(schools.map(s=>[String(s.id),s]));
+ for(const [name,authorityId,website,email,phone,address,areas] of EEDU_ROWS){
+  const key=normName(name); let s=byId.get(String(authorityId))||byName.get(key);
+  if(!s){const match=address.match(/^\d{4}\s+([^,]+)/);s={id:"eedu-"+authorityId,name,city:match?match[1]:"",address,categories:["B"],supplementalOnly:true};schools.push(s);byName.set(key,s);byId.set(String(authorityId),s);}
+  s.eeducatio=true;s.authorityId=authorityId;s.eeduWebsite=website;s.eeduEmail=email;s.eeduPhone=phone;s.eeduAddress=address;s.eeduAreas=areas;
+  if(!s.city){const match=address.match(/^\d{4}\s+([^,]+)/);if(match)s.city=match[1];}
+  if(!s.address)s.address=address;
+ }
+}
+function populateCities(){
+ const cities=[...new Set(schools.map(s=>s.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"hu"));
+ $("city").innerHTML='<option value="">Minden település</option>'+cities.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+}
+const detailCache=new Map();
+function pct(v){return v==null?'Nincs adat':Number(v).toLocaleString('hu-HU',{maximumFractionDigits:2})+'%';}
+function num(v){return v==null?'Nincs adat':Number(v).toLocaleString('hu-HU',{maximumFractionDigits:2});}
+function render(){
+ const q=$("q").value.trim().toLocaleLowerCase("hu"),city=$("city").value,cat=$("cat").value;
+ const list=schools.filter(s=>{
+  const hay=[s.name,s.city,s.address,s.postcode,...(s.eeduAreas||[])].filter(Boolean).join(" ").toLocaleLowerCase("hu");
+  return (!q||hay.includes(q))&&(!city||s.city===city)&&(!cat||(s.categories||[]).includes(cat));
+ });
+ $("count").textContent=`${list.length.toLocaleString("hu-HU")} találat · ${schools.length.toLocaleString("hu-HU")} iskola az adatbázisban`;
+ $("schoolTotal").textContent=schools.length.toLocaleString("hu-HU");
+ if(!list.length){$("cards").innerHTML='<div class="empty">Nincs találat. Próbálj másik nevet, települést vagy kategóriát.</div>';return;}
+ $("cards").innerHTML=list.slice(0,100).map(s=>{
+  const cats=(s.categories||[]).length?s.categories.map(c=>`<span class="pill">${esc(c)}</span>`).join(""):'<span class="pill">Kategória nincs megadva</span>';
+  const addr=s.address||"Cím nincs megadva";
+  const priceHtml=s.directoryPrice!=null?`<div class="price">${money(s.directoryPrice)}</div><div class="priceNote">B kategóriás tandíj – külső címtár adata, ellenőrizendő</div>`:`<div class="price">Nincs közzétett ár</div><div class="priceNote">${s.directorySource?"A külső címtár sem közöl árat.":"Ellenőrizhető árlista nem érhető el a jelenlegi adatforrásokban."}</div>`;
+  const sourceTags=[s.directorySource?"Autósiskola-info":null,s.avoszMember?"AVOSZ-tag":null,s.eeducatio?"E-Educatio-lista":null,s.id&&!String(s.id).startsWith("dir-")&&!String(s.id).startsWith("avosz-")?"JogsiMérleg / KAV":null].filter(Boolean).map(x=>`<span class="source-tag">${x}</span>`).join("");
+  const officialWebsite=s.eeduWebsite||s.website||"";
+  const websiteHtml=officialWebsite?`<div class="school-website"><a href="${esc(officialWebsite)}" target="_blank" rel="noopener noreferrer">Hivatalos weboldal megnyitása ↗</a></div>`:"";
+  const metrics=[];
+  if(s.practicalB!=null)metrics.push(`B forgalmi VSM: ${pct(s.practicalB)}`);
+  if(s.theoryB!=null)metrics.push(`B elméleti VSM: ${pct(s.theoryB)}`);
+  if(s.score!=null)metrics.push(`JogsiMérleg-index: ${num(s.score)}/10`);
+  return `<article class="card" data-school="${esc(s.id)}"><div class="cardTop"><div><h3>${esc(s.name)}</h3><div class="location">📍 ${esc(s.city||"Település nincs megadva")} · ${esc(addr)}</div></div><span class="tag">${esc(s.id||"Iskola")}</span></div>${priceHtml}<div class="meta">${cats}</div>${sourceTags?`<div>${sourceTags}</div>`:""}${websiteHtml}<div class="details">${metrics.length?`<b>Röviden:</b> ${metrics.map(esc).join(" · ")}`:"Ehhez az iskolához nincs rövid vizsgaadat."}<br><button class="more-btn" type="button" data-more="${esc(s.id)}">Több információ</button><div class="detail-panel" id="detail-${esc(s.id)}"><div class="detail-muted">A részletes JogsiMérleg-adatok betöltése…</div></div></div></article>`;
+ }).join("");
+ if(list.length>100)$("cards").insertAdjacentHTML("beforeend",`<div class="empty">Az első 100 találat látható. Szűkítsd a keresést névvel, településsel vagy kategóriával.</div>`);
+}
+function renderDetail(d){
+ const localSchool=schools.find(x=>String(x.id)===String(d.id));
+ const addr=d.address?.full||[d.address?.postcode,d.address?.city,d.address?.street].filter(Boolean).join(' ')||localSchool?.eeduAddress||'Nincs megadva';
+ const prices=Array.isArray(d.prices)&&d.prices.length?d.prices.map(p=>`<div class="detail-box"><b>${esc(p.category||p.name||'Képzés')}</b><strong>${p.price!=null?esc(money(p.price)):'Nincs közzétett ár'}</strong></div>`).join(''):(localSchool?.directoryPrice!=null?`<div class="detail-box"><b>B kategóriás tandíj – külső címtár</b><strong>${esc(money(localSchool.directoryPrice))}</strong><div class="detail-muted">Autósiskola-info adat, ellenőrizendő.</div></div>`:'<div class="detail-muted">A JogsiMérleg adatlapján nincs közzétett ár.</div>');
+ const metricRows=[];
+ for(const [category,m] of Object.entries(d.metrics||{})){
+  for(const [key,label] of [['theory','Elméleti VSM'],['practical','Forgalmi VSM'],['ako','ÁKÓ']]){
+   const v=m?.[key]; if(!v)continue;
+   const qs=v.quarters||{}; const qKeys=Object.keys(qs);
+   metricRows.push(`<tr><td>${esc(category)}</td><td>${label}</td><td>${esc(num(v.latest))}${key==='ako'?' óra':'%'}</td><td>${qKeys.map(q=>`${esc(q)}: ${esc(num(qs[q]))}${key==='ako'?' óra':'%'}`).join('<br>')||'Nincs negyedéves adat'}</td><td>${esc(num(v.nationalAvg))}${key==='ako'?' óra':'%'}</td></tr>`);
+  }
+ }
+ const score=d.score?.value;
+ const ranks=[['Országos helyezés',d.rankNational],['Települési helyezés',d.rankCity],['Kerületi helyezés',d.rankDistrict]].filter(x=>x[1]!=null);
+ const sourceHtml=(d.sources||[]).map(src=>`<li>${esc(src.name||'Adatforrás')} – ${esc(src.fetchedAt||'Frissítési dátum nincs')} ${src.url?`· <a href="${esc(src.url)}" target="_blank" rel="noopener">Forrás</a>`:''}</li>`).join('');
+ return `<h4 style="margin:0 0 10px">Részletes autósiskolai adatok</h4>
+ <div class="detail-grid">
+  <div class="detail-box"><b>JogsiMérleg-index</b><strong>${score!=null?esc(num(score))+'/10':'Nincs adat'}</strong></div>
+  ${localSchool?.authorityId?`<div class="detail-box"><b>Hatósági azonosító</b><strong>${esc(localSchool.authorityId)}</strong></div>`:''}
+  <div class="detail-box"><b>Oktatott kategóriák</b><strong>${esc((d.categories||[]).join(', ')||'Nincs adat')}</strong></div>
+  <div class="detail-box"><b>Hivatalos cím</b><strong style="font-size:13px">${esc(addr)}</strong></div>
+  <div class="detail-box"><b>Kapcsolat</b><strong style="font-size:13px">${d.phone||localSchool?.eeduPhone?esc(d.phone||localSchool.eeduPhone):'Telefon nincs megadva'}${d.email||localSchool?.eeduEmail?'<br>'+esc(d.email||localSchool.eeduEmail):''}</strong>${d.website||localSchool?.eeduWebsite?`<div><a href="${esc(d.website||localSchool.eeduWebsite)}" target="_blank" rel="noopener">Iskola weboldala ↗</a></div>`:''}</div>
+ </div>
+ ${ranks.length?`<div class="meta">${ranks.map(r=>`<span class="pill">${esc(r[0])}: ${esc(r[1])}.</span>`).join('')}</div>`:''}
+ ${localSchool?.eeduAreas?.length?`<div class="detail-muted"><b>További ügyfélszolgálati / oktatási települések az E-Educatio listája szerint:</b> ${esc(localSchool.eeduAreas.join(', '))}</div>`:''}
+ <h4 style="margin:16px 0 6px">Vizsgaeredmények és képzési mutatók</h4>
+ ${metricRows.length?`<div style="overflow-x:auto"><table class="detail-table"><thead><tr><th>Kategória</th><th>Mutató</th><th>Legutóbbi</th><th>Negyedéves adatok</th><th>Országos átlag</th></tr></thead><tbody>${metricRows.join('')}</tbody></table></div>`:'<div class="detail-muted">Ehhez az iskolához nem közöltek részletes vizsgaeredményt vagy ÁKÓ-adatot.</div>'}
+ <h4 style="margin:16px 0 6px">Árak</h4><div class="detail-grid">${prices}</div>
+ ${d.features?`<h4 style="margin:16px 0 6px">További jellemzők</h4><p class="detail-muted">${esc(typeof d.features==='string'?d.features:JSON.stringify(d.features))}</p>`:''}
+ <div class="detail-muted"><b>Adatforrások és frissítések:</b><ul>${sourceHtml||'<li>Forráslista nem érhető el.</li>'}${localSchool?.eeducatio?'<li><a href="https://e-educatio.hu/kozepiskola/specialisfeltetelek/" target="_blank" rel="noopener">E-Educatio: speciális feltételeket vállaló képzőszervek listája</a></li>':''}</ul>Az adatok forrása a JogsiMérleg, a KAV és a Közlekedési Hatóság nyilvános adatai alapján. A külső címtárból származó ár külön forrásból származik, nem feltétlenül aktuális. A vizsgamutatók nem tanulói vélemények.</div>
+ <div class="detail-muted"><a href="${esc(d.url||'https://jogsimerleg.hu/') }" target="_blank" rel="noopener">Eredeti JogsiMérleg-adatlap ellenőrzése ↗</a></div>`;
+}
+async function toggleDetails(id,button){
+ const panel=$("detail-"+id); if(!panel)return;
+ const isOpen=panel.classList.contains('open');
+ if(isOpen){panel.classList.remove('open');button.textContent='Több információ';return;}
+ panel.classList.add('open');button.textContent='Információk bezárása';
+ if(detailCache.has(id)){panel.innerHTML=detailCache.get(id);return;}
+ const localSchool=schools.find(s=>String(s.id)===String(id));
+ if(localSchool?.supplementalOnly){
+  const price=localSchool.directoryPrice!=null?money(localSchool.directoryPrice):"Nincs közzétett ár";
+  panel.innerHTML=`<h4 style="margin:0 0 8px">Kiegészítő nyilvános adatok</h4><div class="detail-grid"><div class="detail-box"><b>B kategóriás tandíj a címtár szerint</b><strong>${esc(price)}</strong></div><div class="detail-box"><b>Hatósági azonosító</b><strong>${esc(localSchool.authorityId||"Nincs megadva")}</strong></div><div class="detail-box"><b>Telefon</b><strong>${esc(localSchool.eeduPhone||"Nincs megadva")}</strong></div><div class="detail-box"><b>E-mail</b><strong style="font-size:13px">${esc(localSchool.eeduEmail||"Nincs megadva")}</strong></div></div>${localSchool.eeduWebsite?`<p><a href="${esc(localSchool.eeduWebsite)}" target="_blank" rel="noopener">Autósiskola weboldala ↗</a></p>`:""}<p class="detail-muted">${localSchool.eeduAddress?`Ügyfélszolgálat: ${esc(localSchool.eeduAddress)}. `:""}${localSchool.eeduAreas?.length?`További ügyfélszolgálatok / települések: ${esc(localSchool.eeduAreas.join(", "))}.`:""}</p><p class="detail-muted">A címtári ár nem feltétlenül aktuális, nem teljes jogosítvány-végösszeg, és nem az autósiskola saját árlistájának helyettesítője. Jelentkezés előtt kérj írásos, aktuális árajánlatot.</p><p class="detail-muted">Források: ${localSchool.directorySource?'<a href="https://autosiskola-info.hu/autosiskola_kereso.php" target="_blank" rel="noopener">Autósiskola-info címtár</a> · ':""}${localSchool.avoszMember?'<a href="https://www.avosz.hu/szervezet" target="_blank" rel="noopener">AVOSZ taglista</a> · ':""}${localSchool.eeducatio?'<a href="https://e-educatio.hu/kozepiskola/specialisfeltetelek/" target="_blank" rel="noopener">E-Educatio speciális feltételeket vállaló iskolák listája</a>':""}</p>`;
+  detailCache.set(id,panel.innerHTML);return;
+ }
+ panel.innerHTML='<div class="detail-muted">Részletes adatok betöltése a JogsiMérlegről…</div>';
+ try{
+  const response=await fetch(`https://jogsimerleg.hu/api/v1/schools/${encodeURIComponent(id)}.json`,{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const detail=await response.json();
+  const markup=renderDetail(detail);detailCache.set(id,markup);panel.innerHTML=markup;
+ }catch(err){panel.innerHTML=`<div class="detail-muted">A részletes adatok most nem tölthetők be. Próbáld újra később. <a href="https://jogsimerleg.hu/iskolaknak/" target="_blank" rel="noopener">Adatforrás és segítség</a></div>`;}
+}
+$("cards").addEventListener('click',e=>{const btn=e.target.closest('[data-more]');if(btn)toggleDetails(btn.dataset.more,btn);});
+async function load(){
+ try{
+  const res=await fetch(API,{cache:"no-store"});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const data=await res.json();
+  schools=Array.isArray(data.schools)?data.schools:[];
+  if(!schools.length)throw new Error("Üres adatlista");
+  mergeSupplementalSources();
+  populateCities();render();
+  $("sourceLine").innerHTML=`Adatforrások: <a href="https://jogsimerleg.hu/api/" target="_blank" rel="noopener">JogsiMérleg / KAV</a>, <a href="https://autosiskola-info.hu/autosiskola_kereso.php" target="_blank" rel="noopener">Autósiskola-info</a>, <a href="https://www.avosz.hu/szervezet" target="_blank" rel="noopener">AVOSZ</a>, <a href="https://e-educatio.hu/kozepiskola/specialisfeltetelek/" target="_blank" rel="noopener">E-Educatio</a>. A külső címtárból származó B kategóriás tandíjak külön jelöltek és ellenőrizendők. JogsiMérleg frissítés: ${esc(data.updated||"a forrás szerint")}; időszak: ${esc(data.quarter||"")}. Az adatforrás használata forrásmegjelöléssel történik.`;
+ }catch(e){
+  $("schoolTotal").textContent="Nem elérhető";
+  $("count").textContent="Az adatbázis nem töltődött be";
+  $("cards").innerHTML='<div class="empty"><b>Nem sikerült betölteni az országos adatbázist.</b><br>Nyisd meg a weboldalt internetkapcsolattal a GitHub Pages címén. Ha helyi fájlként nyitod meg, a böngésző blokkolhatja a külső adatlekérést.<br><br><a href="https://jogsimerleg.hu/api/v1/schools.json" target="_blank" rel="noopener">Az adatforrás külön megnyitása</a></div>';
+  $("sourceLine").textContent="Adatforrás: JogsiMérleg nyílt adat API. Betöltési hiba: "+e.message;
+ }
+}
+["q","city","cat"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",render));
+load();
+</script>
+</body></html>
